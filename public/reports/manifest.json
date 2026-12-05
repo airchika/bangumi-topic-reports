@@ -7,13 +7,233 @@
   "reports": [
     {
       "id": "2026-11-activity",
-      "title": "11 月小组用户活跃度统计",
-      "summary": "发帖、参与、积分三张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "title": "2026 年 11 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
       "category": "月度报告",
       "period": "2026-11-01 — 2026-11-30",
       "updated": "2026-12-05",
       "path": "reports/2026-11/activity/index.html",
       "featured": true
+    },
+    {
+      "id": "2026-10-activity",
+      "title": "2026 年 10 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-10-01 — 2026-10-31",
+      "updated": "2026-12-05",
+      "path": "reports/2026-10/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-09-activity",
+      "title": "2026 年 9 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-09-01 — 2026-09-30",
+      "updated": "2026-12-05",
+      "path": "reports/2026-09/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-08-activity",
+      "title": "2026 年 8 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-08-01 — 2026-08-31",
+      "updated": "2026-12-05",
+      "path": "reports/2026-08/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-07-activity",
+      "title": "2026 年 7 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-07-01 — 2026-07-31",
+      "updated": "2026-12-05",
+      "path": "reports/2026-07/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-06-activity",
+      "title": "2026 年 6 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-06-01 — 2026-06-30",
+      "updated": "2026-12-05",
+      "path": "reports/2026-06/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-05-activity",
+      "title": "2026 年 5 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-05-01 — 2026-05-31",
+      "updated": "2026-12-05",
+      "path": "reports/2026-05/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-04-activity",
+      "title": "2026 年 4 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-04-01 — 2026-04-30",
+      "updated": "2026-12-05",
+      "path": "reports/2026-04/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-03-activity",
+      "title": "2026 年 3 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-03-01 — 2026-03-31",
+      "updated": "2026-12-05",
+      "path": "reports/2026-03/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-02-activity",
+      "title": "2026 年 2 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-02-01 — 2026-02-28",
+      "updated": "2026-12-05",
+      "path": "reports/2026-02/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2026-01-activity",
+      "title": "2026 年 1 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-01-01 — 2026-01-31",
+      "updated": "2026-12-05",
+      "path": "reports/2026-01/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-12-activity",
+      "title": "2025 年 12 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-12-01 — 2025-12-31",
+      "updated": "2026-12-05",
+      "path": "reports/2025-12/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-11-activity",
+      "title": "2025 年 11 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-11-01 — 2025-11-30",
+      "updated": "2026-12-05",
+      "path": "reports/2025-11/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-10-activity",
+      "title": "2025 年 10 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-10-01 — 2025-10-31",
+      "updated": "2026-12-05",
+      "path": "reports/2025-10/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-09-activity",
+      "title": "2025 年 9 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-09-01 — 2025-09-30",
+      "updated": "2026-12-05",
+      "path": "reports/2025-09/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-08-activity",
+      "title": "2025 年 8 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-08-01 — 2025-08-31",
+      "updated": "2026-12-05",
+      "path": "reports/2025-08/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-07-activity",
+      "title": "2025 年 7 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-07-01 — 2025-07-31",
+      "updated": "2026-12-05",
+      "path": "reports/2025-07/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-06-activity",
+      "title": "2025 年 6 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-06-01 — 2025-06-30",
+      "updated": "2026-12-05",
+      "path": "reports/2025-06/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-05-activity",
+      "title": "2025 年 5 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-05-01 — 2025-05-31",
+      "updated": "2026-12-05",
+      "path": "reports/2025-05/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-04-activity",
+      "title": "2025 年 4 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-04-01 — 2025-04-30",
+      "updated": "2026-12-05",
+      "path": "reports/2025-04/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-03-activity",
+      "title": "2025 年 3 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-03-01 — 2025-03-31",
+      "updated": "2026-12-05",
+      "path": "reports/2025-03/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-02-activity",
+      "title": "2025 年 2 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-02-01 — 2025-02-28",
+      "updated": "2026-12-05",
+      "path": "reports/2025-02/activity/index.html",
+      "featured": false
+    },
+    {
+      "id": "2025-01-activity",
+      "title": "2025 年 1 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分、全勤四张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2025-01-01 — 2025-01-31",
+      "updated": "2026-12-05",
+      "path": "reports/2025-01/activity/index.html",
+      "featured": false
     },
     {
       "id": "anime-timeline-ranking",

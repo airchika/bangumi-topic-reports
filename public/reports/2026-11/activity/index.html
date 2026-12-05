@@ -2174,7 +2174,11 @@ body {
 }
 .table-wrap {
   margin-top: 8px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
   border: 0;
   border-radius: 0;
 }
@@ -2194,6 +2198,43 @@ body {
   font-weight: 600;
   letter-spacing: 0;
 }
+.rank-table thead th .sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rank-table thead th .sort-btn:hover { color: var(--accent-strong); }
+.rank-table thead th .sort-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+.rank-table thead th .sort-arrow {
+  color: currentColor;
+  font-size: 10px;
+  line-height: 1;
+  opacity: .32;
+  transition: opacity 140ms ease;
+}
+.rank-table thead th .sort-btn:hover .sort-arrow,
+.rank-table thead th[aria-sort="descending"] .sort-arrow {
+  color: var(--accent-strong);
+  opacity: 1;
+}
+.rank-table thead th[aria-sort="descending"] .sort-btn { color: var(--accent-strong); }
 .rank-table td {
   padding: 9px 12px;
   border-bottom: 1px solid #ededed;
@@ -2423,6 +2464,18 @@ body {
     font-size: 10.5px;
   }
   .bgm-footer span + span { display: none; }
+}
+
+/* In landscape, keep the full table available and let it scroll sideways. */
+@media (max-width: 760px) and (orientation: landscape) {
+  .rank-table { min-width: 880px; width: 100%; table-layout: fixed; }
+  .rank-table th:nth-child(n+4),
+  .rank-table td:nth-child(n+4) { display: table-cell; }
+  .rank-table .col-rank { width: 54px; padding-left: 12px; padding-right: 12px; }
+  .rank-table .col-name { width: 270px; }
+  .rank-table .col-primary { width: 150px; padding-right: 12px; }
+  .rank-table td { padding: 9px 12px; }
+  .rank-table thead th { padding: 10px 12px; }
 }
 
 @media (max-width: 420px) {
@@ -3020,8 +3073,32 @@ const BOARDS = {
 };
 
 const PAGE_SIZE = 20;
-const state = { scope: 'all', board: 'posts', query: '', page: 1, focusIndex: null };
+const SORT_KEY = 'activity-sort-bgm-v1';
+
+function defaultSortState() {
+  return Object.fromEntries(Object.keys(BOARDS).map(key => [key, BOARDS[key].primary]));
+}
+
+function loadSortState() {
+  const sorts = defaultSortState();
+  try {
+    const saved = JSON.parse(localStorage.getItem(SORT_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      Object.keys(BOARDS).forEach(key => {
+        const index = Number(saved[key]);
+        if (BOARDS[key].columns.some(column => column.index === index)) sorts[key] = index;
+      });
+    }
+  } catch (error) {}
+  return sorts;
+}
+
+const state = { scope: 'all', board: 'posts', query: '', page: 1, focusIndex: null, sort: loadSortState() };
 const fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+function persistSortState() {
+  try { localStorage.setItem(SORT_KEY, JSON.stringify(state.sort)); } catch (error) {}
+}
 
 const el = {
   app: document.getElementById('app'),
@@ -3057,6 +3134,11 @@ const el = {
 
 function currentScope() {
   return DATA.scopes[state.scope];
+}
+
+function visibleSortIndex(cfg) {
+  const compact = window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+  return compact ? cfg.primary : (state.sort[state.board] ?? cfg.primary);
 }
 
 function setSpotAvatar(node, row) {
@@ -3126,15 +3208,21 @@ function renderTable() {
   const cfg = BOARDS[state.board];
   const scope = currentScope();
   const rows = scope[cfg.dataKey] || [];
+  const sortIndex = visibleSortIndex(cfg);
+  const order = rows.map((row, index) => index).sort((a, b) => {
+    const diff = (Number(rows[b][sortIndex]) || 0) - (Number(rows[a][sortIndex]) || 0);
+    return diff || a - b;
+  });
+  const orderedRows = order.map(index => rows[index]);
   const query = state.query.trim().toLowerCase();
-  const hits = matchRows(rows, query);
+  const hits = matchRows(orderedRows, query);
   const resultMode = Boolean(query);
   const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
 
   state.page = Math.min(Math.max(1, state.page), totalPages);
 
   const pageStart = (state.page - 1) * PAGE_SIZE;
-  const pageRows = resultMode ? hits.map(index => rows[index]) : rows.slice(pageStart, pageStart + PAGE_SIZE);
+  const pageRows = resultMode ? hits.map(index => orderedRows[index]) : orderedRows.slice(pageStart, pageStart + PAGE_SIZE);
   const rowIndexes = resultMode ? hits : pageRows.map((row, index) => pageStart + index);
   const maxByColumn = {};
   cfg.columns.forEach(column => {
@@ -3143,13 +3231,19 @@ function renderTable() {
     }
   });
   const focusIndex = state.focusIndex;
+  const activeColumn = cfg.columns.find(column => column.index === sortIndex);
   state.focusIndex = null;
 
-  el.boardDesc.textContent = cfg.desc;
+  el.boardDesc.textContent = sortIndex === cfg.primary || !activeColumn
+    ? cfg.desc
+    : `按${activeColumn.label}降序排列`;
   el.tableHead.innerHTML = `<tr>
     <th class="col-rank" scope="col">排名</th>
     <th class="col-name" scope="col">昵称</th>
-    ${cfg.columns.map(column => `<th class="${column.primary ? 'col-primary' : ''}" scope="col">${column.label}</th>`).join('')}
+    ${cfg.columns.map(column => {
+      const active = column.index === sortIndex;
+      return `<th class="${column.primary ? 'col-primary' : ''}" scope="col" aria-sort="${active ? 'descending' : 'none'}"><button class="sort-btn" type="button" data-sort-index="${column.index}" title="按${column.label}降序排列" aria-label="按${column.label}降序排列">${column.label}<span class="sort-arrow" aria-hidden="true">↓</span></button></th>`;
+    }).join('')}
   </tr>`;
 
   if (!rows.length) {
@@ -3159,7 +3253,7 @@ function renderTable() {
   } else {
     el.tableBody.innerHTML = pageRows.map((row, index) => {
       const globalIndex = rowIndexes[index];
-      const rank = Number(row[0]);
+      const rank = globalIndex + 1;
       const initial = Array.from(String(row[1] || '?'))[0] || '?';
       const username = row[10] ? ` · @${row[10]}` : '';
       const avatar = row[11]
@@ -3240,6 +3334,21 @@ el.search.addEventListener('input', event => {
   state.focusIndex = null;
   if (!state.query.trim()) state.page = 1;
   renderTable();
+});
+
+el.tableHead.addEventListener('click', event => {
+  const button = event.target.closest('th')?.querySelector('[data-sort-index]');
+  if (!button) return;
+  const index = Number(button.dataset.sortIndex);
+  if (state.sort[state.board] === index) return;
+  state.sort[state.board] = index;
+  state.page = 1;
+  state.focusIndex = null;
+  persistSortState();
+  renderTable();
+  requestAnimationFrame(() => {
+    el.tableHead.querySelector(`[data-sort-index="${index}"]`)?.focus();
+  });
 });
 
 el.tableBody.addEventListener('click', event => {
@@ -3469,6 +3578,10 @@ document.addEventListener('keydown', event => {
   if (!el.stylePopover.hidden && !el.stylePopover.contains(document.activeElement)) closeStyle(true);
   if (!el.themePopover.hidden && !el.themePopover.contains(document.activeElement)) closeTheme(true);
 });
+
+const compactTableMedia = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
+if (compactTableMedia.addEventListener) compactTableMedia.addEventListener('change', renderTable);
+else compactTableMedia.addListener(renderTable);
 
 updateScope();
 

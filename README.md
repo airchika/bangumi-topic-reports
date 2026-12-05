@@ -7,6 +7,9 @@
 ```text
 public/
 ├─ index.html                         # 报告门户：最新一期 + 往期归档
+├─ assets/
+│  ├─ logo_riff.png                   # Bangumi Riff 字标
+│  └─ bg_musume_2x.png                # Riff 看板娘 sprite
 └─ reports/
    ├─ manifest.json                   # 报告索引
    ├─ anime-timeline-ranking.html     # 番剧评论 · 时间动态榜（专题）

@@ -5,126 +5,354 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bangumi 小组数据 · 报告归档</title>
 <meta name="description" content="Bangumi 小组公开数据报告归档。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314161b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f09199'/%3E%3Ccircle cx='19.5' cy='13.5' r='2.1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f09199'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
 <style>
   :root {
+    --font-ui: "SF Pro SC", "SF Pro Display", "PingFang SC", "Lucida Grande", "Helvetica Neue", Helvetica, Arial, Verdana, sans-serif, "Hiragino Sans GB";
+    --font-num: "SF Pro SC", "SF Pro Display", "PingFang SC", "Lucida Grande", "Helvetica Neue", Arial, sans-serif;
+    --reading: 1000px;
+    --radius-s: 6px;
+    --radius-m: 10px;
+    --radius-l: 15px;
+  }
+  .page[data-theme="pink"] { --accent: #f09199; --accent-strong: #d96a76; --accent-ink: #b84d5b; }
+  .page[data-theme="blue"] { --accent: #02a3fb; --accent-strong: #0187c5; --accent-ink: #036f9e; }
+  .page[data-theme="green"] { --accent: #89bd88; --accent-strong: #5f9b5e; --accent-ink: #4c7f4b; }
+  .page[data-theme="orange"] { --accent: #f37d4b; --accent-strong: #d85f2c; --accent-ink: #b34b20; }
+  .page[data-mode="light"],
+  .page[data-mode="auto"] {
+    color-scheme: light;
+    --body-bg: #ffffff;
+    --surface: #f7f7f7;
+    --nav: #fcfcfc;
+    --raised: #f9f9f9;
+    --input: #f5f5f5;
+    --text: #333333;
+    --muted: #777777;
+    --faint: #999999;
+    --line: #e5e5e5;
+    --line-strong: #d5d5d5;
+    --link: #0187c5;
+    --panel: #f7f7f7;
+    --panel-soft: #f2f2f2;
+    --accent-soft: color-mix(in srgb, var(--accent) 13%, #ffffff);
+    --accent-faint: color-mix(in srgb, var(--accent) 6%, #ffffff);
+    --topbar-bg: linear-gradient(180deg, rgba(252,252,252,.92), rgba(250,250,249,.92));
+    --topbar-border: #dddddd;
+    --topbar-shadow: 0 0 0 1px rgba(250,250,250,.8);
+  }
+  .page[data-mode="dark"] {
     color-scheme: dark;
-    --bg: #0f1115;
-    --text: #e8ebf2;
-    --muted: #8b94a7;
-    --faint: #5f6a7f;
-    --line: #252b37;
-    --pink: #f09199;
-    --wrap: 680px;
+    --body-bg: #2d2e2f;
+    --surface: #3d3d3d;
+    --nav: #37393b;
+    --raised: #393a3b;
+    --input: #303132;
+    --text: #e9e9e9;
+    --muted: #b9b9b9;
+    --faint: #8a8a8a;
+    --line: #444444;
+    --line-strong: #555555;
+    --link: #55b9e8;
+    --panel: #3d3d3d;
+    --panel-soft: #444444;
+    --accent-soft: color-mix(in srgb, var(--accent) 20%, #3d3d3d);
+    --accent-faint: color-mix(in srgb, var(--accent) 10%, #3d3d3d);
+    --accent-ink: #ffffff;
+    --topbar-bg: linear-gradient(180deg, rgba(55,57,59,.92), rgba(51,51,51,.92));
+    --topbar-border: #333333;
+    --topbar-shadow: 0 0 0 1px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark) {
+    .page[data-mode="auto"] {
+      color-scheme: dark;
+      --body-bg: #2d2e2f;
+      --surface: #3d3d3d;
+      --nav: #37393b;
+      --raised: #393a3b;
+      --input: #303132;
+      --text: #e9e9e9;
+      --muted: #b9b9b9;
+      --faint: #8a8a8a;
+      --line: #444444;
+      --line-strong: #555555;
+      --link: #55b9e8;
+      --panel: #3d3d3d;
+      --panel-soft: #444444;
+      --accent-soft: color-mix(in srgb, var(--accent) 20%, #3d3d3d);
+      --accent-faint: color-mix(in srgb, var(--accent) 10%, #3d3d3d);
+      --accent-ink: #ffffff;
+      --topbar-bg: linear-gradient(180deg, rgba(55,57,59,.92), rgba(51,51,51,.92));
+      --topbar-border: #333333;
+      --topbar-shadow: 0 0 0 1px rgba(0,0,0,.4);
+    }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
+  html { background: #ffffff; }
+  body { margin: 0; background: #ffffff; }
+  .page {
+    min-height: 100vh;
+    background: var(--body-bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.55;
   }
   a { color: inherit; text-decoration: none; }
-  .wrap {
-    width: min(var(--wrap), calc(100% - 44px));
+  button { font: inherit; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--topbar-border);
+    background: var(--topbar-bg);
+    box-shadow: var(--topbar-shadow);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+  }
+  .topbar-inner {
+    width: 100%;
+    max-width: 1200px;
+    height: 53px;
     margin: 0 auto;
-    padding: 64px 0 48px;
-  }
-  .top {
+    padding: 2px 10px 0;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 58px;
+    gap: 6px;
   }
-  .brand { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12.5px; }
-  .mark {
-    width: 24px; height: 24px; flex: none;
-    display: grid; place-items: center;
+  .brand { display: flex; align-items: center; gap: 0; flex: none; color: var(--text); }
+  .brand::before {
+    content: "";
+    display: block;
+    flex: none;
+    width: 40px;
+    height: 50px;
+    margin-right: 4px;
+    background: url("assets/bg_musume_2x.png") -80px -10px / 280px 75px no-repeat;
+  }
+  .brand-logo { display: block; width: 130px; height: 50px; object-fit: contain; filter: none; }
+  .brand-divider { width: 1px; height: 16px; margin: 0 10px; background: #dddddd; }
+  .brand-name { color: #888888; font-size: 11px; font-weight: 500; letter-spacing: .05em; white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .mode-trigger,
+  .theme-trigger {
+    height: 29px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 100px;
+    background: #f4f4f4;
+    color: #666666;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .mode-trigger:hover,
+  .mode-trigger:focus-visible,
+  .theme-trigger:hover,
+  .theme-trigger:focus-visible { background: #ececec; color: #333333; outline: none; }
+  .theme-wrap { position: relative; }
+  .theme-trigger { display: inline-flex; align-items: center; gap: 7px; }
+  .theme-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .theme-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 168px;
+    padding: 8px;
     border: 1px solid var(--line);
-    border-radius: 7px;
-    color: var(--pink);
+    border-radius: 15px;
+    background: var(--raised);
+    box-shadow: 0 8px 30px rgba(0,0,0,.16);
   }
-  .top a.repo { color: var(--faint); font-size: 11.5px; }
-  .top a.repo:hover { color: var(--muted); }
-  h1 { margin: 0 0 42px; font-size: 34px; font-weight: 620; letter-spacing: -.04em; }
-  .group { margin-top: 32px; }
-  .group-title {
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--line);
-    color: var(--faint);
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 11px;
-    letter-spacing: .06em;
-  }
-  .row {
+  .theme-popover[hidden] { display: none; }
+  .theme-option {
+    width: 100%;
+    min-height: 36px;
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr) auto;
+    grid-template-columns: 20px 1fr 16px;
+    gap: 9px;
     align-items: center;
-    gap: 18px;
-    min-height: 58px;
-    border-bottom: 1px solid var(--line);
-    transition: color .15s ease;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
   }
-  .row:hover { color: var(--pink); }
-  .row .date { color: var(--faint); font-size: 11.5px; }
-  .row .name { font-size: 14.5px; line-height: 1.5; }
-  .row .arrow { color: var(--faint); font-size: 14px; }
-  .row:hover .arrow { color: var(--pink); }
-  footer {
+  .theme-option:hover,
+  .theme-option:focus-visible { background: var(--accent-faint); outline: none; }
+  .theme-option .swatch { width: 18px; height: 18px; border: 1px solid rgba(0,0,0,.1); border-radius: 50%; overflow: hidden; }
+  .theme-option .swatch i { display: block; width: 100%; height: 100%; }
+  .theme-option .name { font-size: 12px; }
+  .theme-option .check { color: var(--accent-strong); font-size: 12px; opacity: 0; }
+  .theme-option[aria-pressed="true"] .check { opacity: 1; }
+  .page-wrap { width: min(var(--reading), calc(100% - 48px)); margin: 22px auto 38px; padding: 22px 0 44px; }
+  .hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; color: var(--text); font-size: clamp(28px, 3.2vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.24; }
+  .meta-line { margin-top: 10px; color: var(--faint); font-size: 12px; }
+  .report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+  .report-card {
     display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-top: 54px;
-    color: var(--faint);
-    font-size: 11px;
+    flex-direction: column;
+    min-height: 155px;
+    padding: 16px 18px 18px;
+    border: 0;
+    border-radius: var(--radius-l);
+    background: var(--panel);
+    color: var(--text);
+    transition: background-color 140ms ease;
   }
-  footer a:hover { color: var(--muted); }
-  @media (max-width: 520px) {
-    .wrap { width: calc(100% - 32px); padding-top: 42px; }
-    .top { margin-bottom: 44px; }
-    h1 { margin-bottom: 34px; font-size: 30px; }
-    .row { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px; min-height: 56px; }
+  .report-card:hover,
+  .report-card:focus-visible { background: var(--panel-soft); outline: none; }
+  .card-kicker { color: var(--muted); font-size: 12px; line-height: 1.3; }
+  .card-title { margin-top: 12px; color: var(--link); font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+  .report-card:hover .card-title,
+  .report-card:focus-visible .card-title { text-decoration: underline; text-underline-offset: 3px; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; color: var(--faint); font-size: 11.5px; }
+  .card-arrow { color: var(--accent); font-size: 16px; }
+  .report-card:hover .card-arrow { color: var(--accent-strong); }
+  .footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 46px; color: var(--faint); font-size: 11px; }
+  .footer a:hover { color: var(--accent-strong); }
+  @media (max-width: 760px) {
+    .topbar-inner { height: 53px; padding: 2px 12px 0; gap: 4px; }
+    .brand::before { display: none; }
+    .brand-logo { width: auto; height: 31px; }
+    .brand-divider, .brand-name { display: none; }
+    .mode-trigger, .theme-trigger { height: 28px; padding: 0 8px; font-size: 11.5px; }
+    .page-wrap { width: 100%; margin: 0; padding: 20px 14px 36px; }
+    .hero h1 { font-size: clamp(27px, 8vw, 32px); }
+    .report-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
+    .report-card { min-height: 132px; padding: 14px 15px 15px; }
+    .card-title { font-size: 19px; }
+    .footer { display: block; }
+    .footer span { display: block; margin-top: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mode-trigger, .theme-trigger, .report-card { transition: none; }
   }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="top">
-    <a class="brand" href="./">
-      <span class="mark" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/><path d="M8.5 13.5c1.1 1.6 2.4 2.4 3.5 2.4s2.4-.8 3.5-2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </span>
-      Bangumi 小组数据
-    </a>
-    <a class="repo" href="https://github.com/airchika/bangumi-topic-reports" target="_blank" rel="noreferrer">GitHub ↗</a>
-  </div>
+<div class="page" data-mode="auto" data-theme="pink">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="报告归档首页">
+        <img class="brand-logo" src="assets/logo_riff.png" alt="Bangumi Riff">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">小组月报</span>
+      </a>
+      <div class="top-actions">
+        <button class="mode-trigger" id="modeTrigger" type="button" aria-label="切换明暗模式">跟随系统</button>
+        <div class="theme-wrap">
+          <button class="theme-trigger" id="themeTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="themeDot"></span>
+            <span id="themeLabel">粉色</span>
+          </button>
+          <div class="theme-popover" id="themePopover" hidden>
+            <button class="theme-option" type="button" data-theme-value="pink" aria-pressed="true"><span class="swatch"><i style="background:#f09199"></i></span><span class="name">粉色</span><span class="check">✓</span></button>
+            <button class="theme-option" type="button" data-theme-value="blue" aria-pressed="false"><span class="swatch"><i style="background:#02a3fb"></i></span><span class="name">蓝色</span><span class="check">✓</span></button>
+            <button class="theme-option" type="button" data-theme-value="green" aria-pressed="false"><span class="swatch"><i style="background:#89bd88"></i></span><span class="name">绿色</span><span class="check">✓</span></button>
+            <button class="theme-option" type="button" data-theme-value="orange" aria-pressed="false"><span class="swatch"><i style="background:#f37d4b"></i></span><span class="name">橙色</span><span class="check">✓</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <h1>报告归档</h1>
+  <main class="page-wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <h1 id="pageTitle">报告归档</h1>
+        <div class="meta-line">更新于 2026-12-05</div>
+      </div>
+    </section>
 
-  <section class="group">
-    <div class="group-title">2026</div>
-    <a class="row" href="reports/2026-11/activity/index.html">
-      <span class="date">11 月</span>
-      <span class="name">小组用户活跃度</span>
-      <span class="arrow">→</span>
-    </a>
-  </section>
+    <section class="report-grid" aria-label="报告列表">
+      <a class="report-card" href="reports/2026-11/activity/index.html">
+        <span class="card-kicker">2026 年 11 月 · 月度报告</span>
+        <span class="card-title">小组用户活跃度</span>
+        <span class="card-foot"><span>发帖 · 参与 · 积分</span><span class="card-arrow">→</span></span>
+      </a>
+      <a class="report-card" href="reports/anime-timeline-ranking.html">
+        <span class="card-kicker">专题 · 2020—2026</span>
+        <span class="card-title">番剧评论 · 时间动态榜</span>
+        <span class="card-foot"><span>长线热度趋势</span><span class="card-arrow">→</span></span>
+      </a>
+    </section>
 
-  <section class="group">
-    <div class="group-title">专题</div>
-    <a class="row" href="reports/anime-timeline-ranking.html">
-      <span class="date">2020—2026</span>
-      <span class="name">番剧评论 · 时间动态榜</span>
-      <span class="arrow">→</span>
-    </a>
-  </section>
+    <footer class="footer">
+      <a href="reports/manifest.json">报告索引</a>
+      <span>2026-12-05</span>
+    </footer>
+  </main>
+</div>
 
-  <footer>
-    <a href="reports/manifest.json">报告索引</a>
-    <span>2026-12-05</span>
-  </footer>
-</main>
+<script>
+(() => {
+  const page = document.querySelector('.page');
+  const modeTrigger = document.getElementById('modeTrigger');
+  const themeTrigger = document.getElementById('themeTrigger');
+  const themeLabel = document.getElementById('themeLabel');
+  const themeDot = document.getElementById('themeDot');
+  const themePopover = document.getElementById('themePopover');
+  const modeKey = 'bangumi-home-mode';
+  const themeKey = 'bangumi-home-theme';
+  const themeNames = { pink: '粉色', blue: '蓝色', green: '绿色', orange: '橙色' };
+  const themeColors = { pink: '#f09199', blue: '#02a3fb', green: '#89bd88', orange: '#f37d4b' };
+  const modeNames = { auto: '跟随系统', light: '浅色', dark: '深色' };
+  const modeOrder = ['auto', 'light', 'dark'];
+
+  function applyMode(mode) {
+    page.dataset.mode = mode;
+    modeTrigger.textContent = modeNames[mode];
+    modeTrigger.setAttribute('aria-label', '当前：' + modeNames[mode] + '，点击切换');
+  }
+  function applyTheme(theme) {
+    page.dataset.theme = theme;
+    themeLabel.textContent = themeNames[theme];
+    themeDot.style.background = themeColors[theme];
+    themePopover.querySelectorAll('[data-theme-value]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+    });
+  }
+  let mode = localStorage.getItem(modeKey) || 'auto';
+  if (!modeOrder.includes(mode)) mode = 'auto';
+  let theme = localStorage.getItem(themeKey) || 'pink';
+  if (!themeNames[theme]) theme = 'pink';
+  applyMode(mode);
+  applyTheme(theme);
+
+  modeTrigger.addEventListener('click', () => {
+    mode = modeOrder[(modeOrder.indexOf(mode) + 1) % modeOrder.length];
+    localStorage.setItem(modeKey, mode);
+    applyMode(mode);
+  });
+
+  function closeThemePopover() {
+    themePopover.hidden = true;
+    themeTrigger.setAttribute('aria-expanded', 'false');
+  }
+  themeTrigger.addEventListener('click', () => {
+    const open = themePopover.hidden;
+    themePopover.hidden = !open;
+    themeTrigger.setAttribute('aria-expanded', String(open));
+  });
+  themePopover.querySelectorAll('[data-theme-value]').forEach((button) => {
+    button.addEventListener('click', () => {
+      theme = button.dataset.themeValue;
+      localStorage.setItem(themeKey, theme);
+      applyTheme(theme);
+      closeThemePopover();
+    });
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.theme-wrap')) closeThemePopover();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeThemePopover();
+  });
+})();
+</script>
 </body>
 </html>

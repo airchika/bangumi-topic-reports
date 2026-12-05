@@ -2483,6 +2483,30 @@ body {
   .stat-value { font-size: 24px; }
 }
 
+/* ---- monthly report navigation ---- */
+.month-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.month-nav a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  padding-bottom: 1px;
+}
+.month-nav a:hover,
+.month-nav a:focus-visible {
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+.month-nav-home { font-weight: 600; }
+.month-nav-disabled { color: var(--faint); opacity: .55; }
+
 /* ---- print ---- */
 @media print {
   html, body { background: #ffffff; }
@@ -2940,6 +2964,11 @@ body {
           <span class="meta-sep" aria-hidden="true">·</span>
           <span>数据快照 2026-12-05</span>
         </div>
+        <nav class="month-nav" aria-label="月报导航">
+          <a class="month-nav-link" href="../../2026-07/activity/index.html" rel="prev" title="上一期：2026年7月">← 2026年7月</a>
+          <a class="month-nav-home" href="../../../index.html">月报归档</a>
+          <a class="month-nav-link" href="../../2026-09/activity/index.html" rel="next" title="下一期：2026年9月">2026年9月 →</a>
+        </nav>
       </div>
     </section>
 

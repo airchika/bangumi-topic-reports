@@ -1,0 +1,29 @@
+{
+  "site": {
+    "title": "Bangumi 小组数据 · 月报归档",
+    "description": "基于 Bangumi 小组公开页面的月度统计与专题整理。",
+    "updated": "2026-12-05"
+  },
+  "reports": [
+    {
+      "id": "2026-11-activity",
+      "title": "11 月小组用户活跃度统计",
+      "summary": "发帖、参与、积分三张榜单，覆盖全部小组与靠谱人生茶话会两个范围。",
+      "category": "月度报告",
+      "period": "2026-11-01 — 2026-11-30",
+      "updated": "2026-12-05",
+      "path": "reports/2026-11/activity/index.html",
+      "featured": true
+    },
+    {
+      "id": "anime-timeline-ranking",
+      "title": "番剧评论 · 时间动态榜 2020–2026",
+      "summary": "以 2020–2026 年番剧评论为样本，观察讨论热度随时间变化的长线趋势。",
+      "category": "专题分析",
+      "period": "2020 — 2026",
+      "updated": "2026-12-05",
+      "path": "reports/anime-timeline-ranking.html",
+      "featured": false
+    }
+  ]
+}
